@@ -1,6 +1,5 @@
-
 import React, { useState, useEffect } from 'react';
-import { Menu, X, PhoneCall } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export const Navigation: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -42,7 +41,7 @@ export const Navigation: React.FC = () => {
     { name: '커리큘럼', href: '#courses' },
     { name: '커리어지원', href: '#employment-support' },
     { name: '수강후기', href: '#reviews' },
-    { name: '상담신청', href: '#consultation' },
+    { name: '상담신청', href: 'https://naver.me/xHmm79YD', external: true },
   ];
 
   return (
@@ -59,18 +58,34 @@ export const Navigation: React.FC = () => {
         {/* Desktop Menu */}
         <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
           {navLinks.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
-              onClick={(e) => handleNavClick(e, link.href)}
-              className={`text-lg font-medium transition-colors ${
-                link.name === '상담신청' 
-                  ? 'text-red-600 font-bold' 
-                  : 'text-gray-300 hover:text-red-600'
-              }`}
-            >
-              {link.name}
-            </a>
+            link.external ? (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`text-lg font-medium transition-colors ${
+                  link.name === '상담신청' 
+                    ? 'text-red-600 font-bold' 
+                    : 'text-gray-300 hover:text-red-600'
+                }`}
+              >
+                {link.name}
+              </a>
+            ) : (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`text-lg font-medium transition-colors ${
+                  link.name === '상담신청' 
+                    ? 'text-red-600 font-bold' 
+                    : 'text-gray-300 hover:text-red-600'
+                }`}
+              >
+                {link.name}
+              </a>
+            )
           ))}
         </div>
 
@@ -84,23 +99,42 @@ export const Navigation: React.FC = () => {
       {isMobileMenuOpen && (
         <div className="lg:hidden absolute top-full left-0 w-full bg-zinc-900 border-b border-zinc-800 p-4 flex flex-col space-y-4 shadow-2xl">
           {navLinks.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
-              className={`text-base font-medium py-2 border-b border-zinc-800 ${
-                link.name === '상담신청' 
-                  ? 'text-red-600 font-bold' 
-                  : 'text-gray-300 hover:text-red-600'
-              }`}
-              onClick={(e) => handleNavClick(e, link.href)}
-            >
-              {link.name}
-            </a>
+            link.external ? (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`text-base font-medium py-2 border-b border-zinc-800 ${
+                  link.name === '상담신청' 
+                    ? 'text-red-600 font-bold' 
+                    : 'text-gray-300 hover:text-red-600'
+                }`}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {link.name}
+              </a>
+            ) : (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                className={`text-base font-medium py-2 border-b border-zinc-800 ${
+                  link.name === '상담신청' 
+                    ? 'text-red-600 font-bold' 
+                    : 'text-gray-300 hover:text-red-600'
+                }`}
+                onClick={(e) => handleNavClick(e, link.href)}
+              >
+                {link.name}
+              </a>
+            )
           ))}
           <a 
-            href="#consultation" 
-            className="bg-red-700 text-white text-center py-3 rounded-md font-bold text-sm"
-            onClick={(e) => handleNavClick(e, '#consultation')}
+            href="https://naver.me/xHmm79YD" 
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-red-600 text-white text-center py-3 rounded-md font-bold text-sm block"
+            onClick={() => setIsMobileMenuOpen(false)}
           >
             무료상담 신청하기
           </a>
