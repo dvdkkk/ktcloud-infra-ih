@@ -9,7 +9,7 @@ export const COURSES: Course[] = [
     subTitle: '확장성과 안정성을 구축하는 인프라 전문가 과정',
     description: '100% 온라인 실시간 강의로 진행되는 KT Cloud 클라우드 엔지니어링 전문가 과정입니다. 리눅스, 네트워크, 데이터베이스, 쿠버네티스, AWS, 오픈스택 등 클라우드 인프라의 핵심 기술을 마스터합니다.',
     duration: '7개월 과정',
-    schedule: '26년 05월 12일 ~ 12월 08일',
+    schedule: '27년 01월 12일 ~ 27년 08월 03일',
     classTime: '평일 09:00~18:00 (1일 8시간)',
     capacity: '26명',
     locations: '100% 온라인 실시간',
@@ -30,9 +30,8 @@ export const COURSES: Course[] = [
       { category: '13. DevOps 환경에서의 CI/CD', subjects: ['젠킨스 동작원리 및 파이프라인', 'github 와의 연동', 'argoCD 활용'] },
       { category: '14. 서비스메시 기반의 MSA 설계 및 관리', subjects: ['서비스 메시의 이해', '이스티오 게이트웨이와 프락시', '네트워크 제어하기'] },
       { category: '15. 오픈스택 기반 프라이빗 클라우드 구현', subjects: ['컨테이너 기반의 오픈스택 배포', '네트워크/컨트롤/스토리지/컴퓨트 서비스', '오픈스택환경에서의 쿠버네티스', '로드밸런서(octavia)', '웹서비스 환경 구현'] },
-      { category: '16. 오픈시프트(OpenShift) 구축', subjects: ['컨테이너 기술과 서비스 생성', '애플리케이션 배포 및 트러블 슈팅'] },
-      { category: '17. KT클라우드 플랫폼', subjects: ['KT클라우드 공인교육'] },
-      { category: '18. Azure 클라우드', subjects: ['사용자와 그룹, 액세스 관리', '가상네트워크, 가상머신, 스토리지', '고가용성과 부하분산'] },
+      { category: '16. KT클라우드 플랫폼', subjects: ['KT클라우드 교육'] },
+      { category: '17. Azure 클라우드', subjects: ['사용자와 그룹, 액세스 관리', '가상네트워크, 가상머신, 스토리지', '고가용성과 부하분산'] },
     ]
   }
 ];

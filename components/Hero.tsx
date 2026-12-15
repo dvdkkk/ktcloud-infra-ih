@@ -59,7 +59,7 @@ export const Hero: React.FC = () => {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-600 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-red-700"></span>
                 </span>
-                <span className="text-[10px] md:text-xs font-black text-gray-500 uppercase tracking-[0.3em]">Official Course Name</span>
+                <span className="text-[10px] md:text-xs font-black text-gray-400 uppercase tracking-[0.2em]">KT Cloud | kt cloud 클라우드 인프라 - 7회차</span>
               </div>
               <div className="flex items-center gap-3">
                 <Cpu className="text-red-600 hidden md:block" size={32} />
@@ -67,11 +67,14 @@ export const Hero: React.FC = () => {
                   KT Cloud 클라우드 엔지니어링 (인프라) 전문가과정
                 </h2>
               </div>
+              <p className="text-sm md:text-base text-zinc-300 font-semibold mt-1">
+                확장성과 안정성을 구축하는 인프라 전문가 과정 <span className="text-red-500 font-bold">(단독오픈!)</span>
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Recruitment Info Summary (6 Items) */}
+        {/* Recruitment Info Summary (5 Items) */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 w-full border-t border-white/10 pt-10 bg-black/10 backdrop-blur-sm rounded-2xl">
           {hero.stats.map((stat, idx) => (
             <div key={idx} className="flex flex-col items-center justify-center p-4 rounded-xl bg-zinc-900/40 border border-white/5 hover:border-red-600/30 transition-colors group">
@@ -82,6 +85,11 @@ export const Hero: React.FC = () => {
               <p className={`text-sm md:text-lg font-black break-keep ${stat.value.includes('모집 중') ? 'text-red-600' : stat.label === '교육기간' ? 'text-yellow-400' : 'text-white'}`}>
                 {stat.value}
               </p>
+              {stat.sub && (
+                <p className="text-[11px] text-zinc-400 mt-1.5 break-keep leading-snug">
+                  {stat.sub}
+                </p>
+              )}
             </div>
           ))}
         </div>

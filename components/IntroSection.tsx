@@ -1,8 +1,62 @@
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Users, Zap, Target } from 'lucide-react';
+import { Cpu, Layers, Globe, Server, CheckCircle2, Calendar, Clock, Monitor, UserCheck, Briefcase, Sparkles } from 'lucide-react';
 import { useContent } from '../contexts/ContentContext';
 import { ImageCarousel } from './ImageCarousel';
+
+const VISION_CARDS = [
+  {
+    num: '01',
+    icon: Cpu,
+    title: 'AI·머신러닝 & 빅데이터 수요 증가',
+    desc: '데이터 기반 의사결정이 보편화되면서 방대한 연산 능력과 빠른 확장성을 제공하는 클라우드의 중요성이 높아지고 있습니다.'
+  },
+  {
+    num: '02',
+    icon: Layers,
+    title: '인프라 자동화(IaC) & 자동화 혁신',
+    desc: '인프라를 코드로 관리하여 운영 효율성을 극대화하고, 안정적이면서도 신속한 배포를 가능하게 합니다.'
+  },
+  {
+    num: '03',
+    icon: Globe,
+    title: '멀티클라우드·엣지 컴퓨팅',
+    desc: '여러 클라우드를 동시에 활용하고, 데이터 생성 지점에서 즉시 처리해 속도와 안정성을 강화합니다.'
+  }
+];
+
+const RECOMMEND_TARGETS = [
+  '클라우드 인프라 및 시스템 엔지니어 지망생',
+  '인프라 자동화(IaC) 역량을 쌓고 싶은 개발자',
+  '하이브리드/멀티 클라우드 환경에 관심 있는 IT 전문가'
+];
+
+const PROJECT_POINTS = [
+  {
+    point: 'POINT 01.',
+    title: '함께라서 가능한 스타트업 경험',
+    desc: 'TECH UP은 기본 프로젝트 부터 실무 통합프로젝트까지 3회에 걸친 실무 팀프로젝트를 경험 합니다.',
+    tags: ['소규모 기업', '다양한 주제', '실무 경험']
+  },
+  {
+    point: 'POINT 02.',
+    title: '성장하는 스타트업의 팀 사이즈',
+    desc: '팀원과 프로젝트 경험을 통해 역할을 분담하고, 협업하여 실제 조직 운영을 그대로 체험합니다.',
+    tags: ['조직 문화', '운영 효율', '협업']
+  },
+  {
+    point: 'POINT 03.',
+    title: '실무 수준의 협업 난이도 체험',
+    desc: '다양한 기능을 동시에 활용하고 조율합니다. 단일 코드베이스에서 버전 관리와 코드 리뷰, QA까지 수행해 협업을 익힙니다.',
+    tags: ['DevOps', '코드 리뷰', '프로세스']
+  },
+  {
+    point: 'POINT 04.',
+    title: '7개월 후, 달라진 당신',
+    desc: '다양한 협업 프로젝트 경험을 통해 실무 능력을 향상시킵니다. 협업 프로젝트와 kt cloud 멘토링을 통해 복잡한 프로젝트를 완수하는 힘을 기릅니다.',
+    tags: ['커리어 성장', '실무 경험', '포트폴리오']
+  }
+];
 
 export const IntroSection: React.FC = () => {
   const { content } = useContent();
@@ -44,9 +98,8 @@ export const IntroSection: React.FC = () => {
       <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent opacity-50"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900/20 via-black to-black pointer-events-none"></div>
 
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-10 space-y-24">
         <div className="max-w-4xl mx-auto text-center">
-          
           {/* Main Headline */}
           <h2 className={`text-2xl md:text-4xl lg:text-6xl font-black text-white leading-[1.3] md:leading-[1.1] mb-10 tracking-tight break-keep ${getStyle("delay-100").className}`}>
             {intro.title1}<br />
@@ -64,11 +117,180 @@ export const IntroSection: React.FC = () => {
           </div>
 
           {/* Image Carousel */}
-          <div className={`mb-16 ${getStyle("delay-300").className}`}>
+          <div className={`${getStyle("delay-300").className}`}>
             <ImageCarousel images={intro.images} />
           </div>
-
         </div>
+
+        {/* 클라우드·AI 융합 비전 */}
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h3 className="text-2xl md:text-4xl font-black text-white leading-tight break-keep">
+              <span className="text-red-600">클라우드·AI 융합</span><br />
+              지금 배워야 할 핵심 기술입니다.
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {VISION_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.num}
+                  className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-8 hover:border-red-600/40 transition-all duration-300 flex flex-col text-left"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-12 h-12 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-center justify-center text-red-500">
+                      <Icon size={24} />
+                    </div>
+                    <span className="text-red-600 font-black text-2xl">{card.num}</span>
+                  </div>
+                  <h4 className="text-white text-xl font-bold mb-3 break-keep">{card.title}</h4>
+                  <p className="text-zinc-400 text-sm leading-relaxed break-keep">{card.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 국내 최고 수준의 클라우드 인프라 노하우 & 추천 대상 */}
+        <div className="max-w-6xl mx-auto bg-zinc-900/40 border border-zinc-800 rounded-3xl p-8 md:p-12">
+          <div className="text-center mb-10">
+            <p className="text-zinc-400 text-sm md:text-base font-semibold mb-2">
+              안정적인 환경을 설계하고 확장 가능한 기반을 만드는 길
+            </p>
+            <h3 className="text-2xl md:text-4xl font-black text-white leading-tight break-keep">
+              <span className="text-red-600">국내 최고 수준의 클라우드 인프라</span>를 만든 기술 노하우를<br className="hidden md:block" />
+              미래 클라우드 인프라 전문가에게 전수합니다.
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 bg-zinc-950/80 border border-zinc-800 rounded-2xl p-6 md:p-8 flex flex-col justify-center">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-red-600/15 text-red-500 flex items-center justify-center">
+                  <Server size={20} />
+                </div>
+                <h4 className="text-lg md:text-xl font-bold text-white">국내 최대 민간 GPU 클라우드 인프라 운영 경험</h4>
+              </div>
+              <p className="text-zinc-300 text-sm md:text-base leading-relaxed break-keep">
+                kt cloud는 국내 최대 규모의 민간 GPU 클라우드 인프라를 통해 대규모 연산과 안정적인 서비스 운영 노하우를 축적했습니다. 이 경험을 바탕으로 kt cloud와 Azure 환경을 모두 활용한 멀티 클라우드 운영 및 자동화 기술을 실무 중심으로 교육합니다.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 bg-zinc-950/80 border border-zinc-800 rounded-2xl p-6 md:p-8 flex flex-col justify-center">
+              <div className="flex items-center gap-2 mb-4">
+                <Sparkles size={18} className="text-red-500" />
+                <h4 className="text-lg font-bold text-white">이런 분께 추천합니다</h4>
+              </div>
+              <ul className="space-y-3">
+                {RECOMMEND_TARGETS.map((target, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-zinc-300 text-sm md:text-base break-keep">
+                    <CheckCircle2 size={18} className="text-red-500 mt-0.5 flex-shrink-0" />
+                    <span>{target}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* 한눈에 알아보는 모집정보 */}
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <h3 className="text-2xl md:text-4xl font-black text-white leading-tight break-keep">
+              한눈에 알아보는 <span className="text-red-600">모집정보</span>
+            </h3>
+          </div>
+
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-6 md:p-10 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-5">
+                <div className="flex items-center gap-2 text-red-500 text-xs font-bold mb-1.5">
+                  <Briefcase size={14} />
+                  <span>교육과정</span>
+                </div>
+                <p className="text-white font-bold text-base break-keep">KT클라우드 | 클라우드 엔지니어링(인프라) 과정</p>
+              </div>
+              <div className="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-5">
+                <div className="flex items-center gap-2 text-red-500 text-xs font-bold mb-1.5">
+                  <Monitor size={14} />
+                  <span>교육방법</span>
+                </div>
+                <p className="text-white font-bold text-base">100% 실시간 온라인 강의</p>
+              </div>
+              <div className="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-5">
+                <div className="flex items-center gap-2 text-red-500 text-xs font-bold mb-1.5">
+                  <Calendar size={14} />
+                  <span>교육일정</span>
+                </div>
+                <p className="text-yellow-400 font-bold text-base">27년 01월 12일 ~ 27년 08월 03일 [7기]</p>
+              </div>
+              <div className="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-5">
+                <div className="flex items-center gap-2 text-red-500 text-xs font-bold mb-1.5">
+                  <Clock size={14} />
+                  <span>교육시간</span>
+                </div>
+                <p className="text-white font-bold text-base break-keep">09:00~18:00(8시간) / 중식 : 13:00~14:00(1시간)</p>
+              </div>
+            </div>
+
+            <div className="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-5">
+              <div className="flex items-center gap-2 text-red-500 text-xs font-bold mb-2">
+                <UserCheck size={14} />
+                <span>교육자격</span>
+              </div>
+              <ul className="space-y-1.5 text-zinc-300 text-sm md:text-base">
+                <li>- 국민내일배움카드 발급 가능한 한 20대 이상 누구나</li>
+                <li>- 수료 후 취업에 있어 결격이 없는 분</li>
+                <li>- 7개월간 수업에 집중이 가능한 분</li>
+              </ul>
+            </div>
+
+            <div className="pt-2 text-center">
+              <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-red-600/15 border border-red-600/30 text-red-400 font-bold text-sm">
+                수강료 0원 + 매월 훈련 장려금 안내
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* 조직 문화까지 체득하는 3회 프로젝트 */}
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h3 className="text-2xl md:text-4xl font-black text-white leading-tight break-keep">
+              조직 문화까지 체득하는<br />
+              <span className="text-red-600">기본부터 실무통합까지 3회 프로젝트</span>
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {PROJECT_POINTS.map((item) => (
+              <div
+                key={item.point}
+                className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-8 hover:border-red-600/40 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-red-500 font-black text-xs tracking-widest uppercase block mb-2">
+                    {item.point}
+                  </span>
+                  <h4 className="text-white text-xl font-bold mb-3 break-keep">{item.title}</h4>
+                  <p className="text-zinc-400 text-sm leading-relaxed mb-6 break-keep">{item.desc}</p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-zinc-800">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-300 text-xs font-medium"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
     </section>
   );
